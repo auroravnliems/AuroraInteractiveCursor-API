@@ -1,0 +1,6 @@
+# JitPack build configuration (https://jitpack.io)
+# Paper 1.21 needs JDK 21; publish the artifact to the local maven repo JitPack reads.
+jdk:
+  - openjdk21
+install:
+  - ./gradlew publishToMavenLocal -x test --no-daemon
