@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.github.auroravnliems:AuroraInteractiveCursor-API:v1.0")
+    compileOnly("com.github.auroravnliems:AuroraInteractiveCursor-API:v1.1")
 }
 ```
 
@@ -44,7 +44,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.auroravnliems:AuroraInteractiveCursor-API:v1.0'
+    compileOnly 'com.github.auroravnliems:AuroraInteractiveCursor-API:v1.1'
 }
 ```
 
@@ -61,12 +61,12 @@ dependencies {
 <dependency>
     <groupId>com.github.auroravnliems</groupId>
     <artifactId>AuroraInteractiveCursor-API</artifactId>
-    <version>v1.0</version>
+    <version>v1.1</version>
     <scope>provided</scope>
 </dependency>
 ```
 
-> The coordinate is `com.github.<user>:<repo>:<tag>`. Use a released tag (`v1.0`), a branch snapshot
+> The coordinate is `com.github.<user>:<repo>:<tag>`. Use a released tag (`v1.1`), a branch snapshot
 > (`main-SNAPSHOT`), or a commit hash.
 
 ### Declare the soft-dependency in your `plugin.yml`
@@ -137,6 +137,15 @@ cursorApi.setSegmentedFakeText(id, "info", List.of("§eLine 1", "§7Line 2"), 0.
 // Global hologram system toggle (same as /hologramtoggle).
 cursorApi.setHologramSystemEnabled(true);
 
+// Enumerate what's configured (API 1.1) — e.g. for your own tab-completion.
+Set<String> menus = cursorApi.getMenuNames();        // e.g. [examples, shop, wish]
+Set<String> classes = cursorApi.getClassGroupNames();
+String canonical = cursorApi.resolveAlias("shop");   // "shop_menu", or null
+if (cursorApi.isMenu("shop")) cursorApi.switchGroup(id, "shop");
+
+// Which NMS module is serving this server (diagnostics, API 1.1).
+getLogger().info("Cursor NMS: " + cursorApi.getServerVersionFamily());
+
 // Stop the cursor.
 cursorApi.stopCursor(id);
 ```
@@ -168,7 +177,16 @@ cursorApi.stopCursor(id);
 | `void clearSegmentedFakeText(UUID, String)` | Remove segmented fake text. |
 | `boolean isHologramSystemEnabled()` | Global hologram system state. |
 | `void setHologramSystemEnabled(boolean)` | Toggle the global hologram system. |
-| `String API_VERSION` | Constant — the API surface version. |
+| `Set<String> getMenuNames()` | *(1.1)* Canonical names of every registered menu (activable group). |
+| `Set<String> getClassGroupNames()` | *(1.1)* Canonical names of every registered class group. |
+| `boolean isMenu(String)` | *(1.1)* Is this name a registered menu? |
+| `boolean isClassGroup(String)` | *(1.1)* Is this name a registered class group? |
+| `String resolveAlias(String)` | *(1.1)* Alias (`alias:` key, e.g. `"shop"`) → canonical group name, or `null`. |
+| `String getServerVersionFamily()` | *(1.1)* Label of the NMS module serving this server (diagnostics). |
+| `String API_VERSION` | Constant — the API surface version (`"1.1"`). |
+
+> The 1.1 additions are `default` methods: addons compiled against v1.0 keep working
+> unchanged, and custom implementations/mocks of the interface still compile.
 
 ### `SessionView`
 `getPlayerId()`, `getStaticHologramIds()`, `getFakeHologramIds()`, `getActiveGroup()`,

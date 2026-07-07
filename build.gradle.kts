@@ -6,7 +6,7 @@ plugins {
 // JitPack re-publishes this under  com.github.<user>:AuroraInteractiveCursor-API:<tag>
 // so the groupId below is only used for a local/manual publish.
 group = "com.aurora.interactivecursor"
-version = "1.0"
+version = "1.1"
 
 java {
     toolchain {

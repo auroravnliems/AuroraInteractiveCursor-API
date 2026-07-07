@@ -1,6 +1,7 @@
 package com.aurora.interactivecursor.api;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -28,7 +29,7 @@ import org.bukkit.entity.TextDisplay;
 public interface AuroraCursorApi {
 
     /** Semantic version of this API surface. */
-    String API_VERSION = "1.0";
+    String API_VERSION = "1.1";
 
     // --- session queries -----------------------------------------------------------------
 
@@ -135,6 +136,68 @@ public interface AuroraCursorApi {
 
     /** Enable or disable the static hologram system globally (mirrors {@code /hologramtoggle}). */
     void setHologramSystemEnabled(boolean enabled);
+
+    // --- registry queries (since API 1.1) --------------------------------------------------
+
+    /**
+     * @return the canonical names of every registered menu (activable group), sorted;
+     *     empty when the provider predates API 1.1.
+     * @since 1.1
+     */
+    default Set<String> getMenuNames() {
+        return Collections.emptySet();
+    }
+
+    /**
+     * @return the canonical names of every registered class group, sorted;
+     *     empty when the provider predates API 1.1.
+     * @since 1.1
+     */
+    default Set<String> getClassGroupNames() {
+        return Collections.emptySet();
+    }
+
+    /**
+     * @param name a group name (case-insensitive)
+     * @return {@code true} if {@code name} is a registered menu (activable group) — the kind
+     *     {@link #switchGroup} opens as a full screen.
+     * @since 1.1
+     */
+    default boolean isMenu(String name) {
+        return false;
+    }
+
+    /**
+     * @param name a group name (case-insensitive)
+     * @return {@code true} if {@code name} is a registered class group.
+     * @since 1.1
+     */
+    default boolean isClassGroup(String name) {
+        return false;
+    }
+
+    /**
+     * Resolve a menu alias (the {@code alias:} config key, e.g. {@code "shop"}) to its canonical
+     * group name.
+     *
+     * @return the canonical group name, or {@code null} if the alias is unknown.
+     * @since 1.1
+     */
+    default String resolveAlias(String alias) {
+        return null;
+    }
+
+    // --- server info (since API 1.1) --------------------------------------------------------
+
+    /**
+     * @return the human-readable label of the NMS support module serving this server (e.g.
+     *     {@code "1.21.11 (v1_21_R7)"} or {@code "26.2"}). Intended for diagnostics/logging —
+     *     not a stable machine identifier.
+     * @since 1.1
+     */
+    default String getServerVersionFamily() {
+        return "unknown";
+    }
 
     // --- views / enums -------------------------------------------------------------------
 
